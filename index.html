@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deel — Partner QBR</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #00A86B;
+  --green-deep: #007A4D;
+  --green-light: #E8F8F0;
+  --navy: #0F172A;
+  --white: #FFFFFF;
+  --cream: #F8FAF9;
+  --cream-dark: #EDF2EE;
+  --text: #0F172A;
+  --text-sec: #475569;
+  --text-muted: #94A3B8;
+  --line: #E2E8F0;
+  --sky: #0EA5E9;
+  --teal: #14B8A6;
+  --purple: #7C3AED;
+  --amber: #F59E0B;
+  --rose: #E11D48;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:var(--white); color:var(--text);
+  max-width:860px; margin:0 auto; padding:48px 40px 64px;
+  -webkit-font-smoothing:antialiased;
+}
+
+.header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding-bottom:24px; border-bottom:3px solid var(--navy); margin-bottom:32px;
+}
+.logo { display:flex; align-items:center; gap:10px; }
+.logo-mark {
+  font-size:28px; font-weight:800; color:var(--white);
+  background:var(--navy); border-radius:8px;
+  width:42px; height:42px; display:flex; align-items:center; justify-content:center;
+  letter-spacing:-1px;
+}
+.logo-text { font-size:24px; font-weight:800; color:var(--navy); letter-spacing:-0.5px; }
+.header-right { display:flex; align-items:center; gap:10px; }
+.header-right .tag { font-size:11px; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); }
+
+.btn-action {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:8px 16px; border-radius:8px; border:none;
+  font-size:12px; font-weight:600; cursor:pointer;
+  font-family:inherit; transition:all .15s;
+}
+.btn-print { background:var(--navy); color:#fff; }
+.btn-print:hover { opacity:.85; }
+.btn-reset { background:var(--cream); color:var(--text-sec); border:1px solid var(--line); }
+.btn-reset:hover { background:var(--cream-dark); }
+
+h1 { font-size:30px; font-weight:300; color:var(--navy); letter-spacing:-1px; margin-bottom:4px; }
+.subtitle { font-size:13px; color:var(--text-sec); margin-bottom:28px; line-height:1.5; }
+
+.info-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:32px; }
+.info-box { background:var(--cream); border:1.5px solid var(--navy); border-radius:12px; padding:12px 16px; }
+.info-box .label { font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:4px; }
+
+.field-input {
+  width:100%; border:none; background:transparent;
+  font-family:inherit; font-size:14px; font-weight:600;
+  color:var(--navy); outline:none; padding:2px 0;
+}
+.field-input::placeholder { color:var(--text-muted); font-weight:400; font-style:italic; font-size:12px; }
+.field-input:focus { border-bottom:2px solid var(--green); }
+
+.field-select {
+  width:100%; border:none; background:transparent;
+  font-family:inherit; font-size:13px; font-weight:600;
+  color:var(--navy); outline:none; cursor:pointer;
+  appearance:none; padding:2px 0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Cpath d='M5 7L1 3h8z' fill='%2394A3B8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 0 center;
+}
+
+.cell-input {
+  width:100%; border:none; background:transparent;
+  font-family:inherit; font-size:12px; color:var(--text-sec);
+  outline:none; padding:0;
+}
+.cell-input::placeholder { color:var(--text-muted); font-style:italic; font-size:11px; }
+.cell-input:focus { color:var(--text); }
+
+.cell-select {
+  width:100%; border:none; background:transparent;
+  font-family:inherit; font-size:12px; color:var(--text-sec);
+  outline:none; cursor:pointer; appearance:none; padding:0;
+}
+
+.notes-input {
+  width:100%; min-height:52px; padding:12px 14px;
+  border:1.5px dashed var(--line); border-radius:10px;
+  font-size:12px; color:var(--text); font-family:inherit;
+  background:var(--cream); resize:vertical; outline:none;
+  transition:border-color .2s; line-height:1.6;
+}
+.notes-input::placeholder { color:var(--text-muted); font-style:italic; }
+.notes-input:focus { border-color:var(--green); border-style:solid; }
+
+.score-input {
+  width:40px; border:none; background:transparent;
+  font-family:inherit; font-size:15px; font-weight:700;
+  color:var(--navy); outline:none; text-align:center;
+}
+.score-input::placeholder { color:var(--text-muted); font-weight:400; }
+.score-input:focus { border-bottom:2px solid var(--green); }
+
+.section { margin-bottom:28px; }
+.section-header { display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.section-pill {
+  display:inline-flex; align-items:center; gap:8px;
+  padding:7px 16px; border-radius:100px;
+  font-size:12px; font-weight:700; color:var(--white);
+}
+.section-pill.green { background:var(--green); }
+.section-pill.sky { background:var(--sky); }
+.section-pill.purple { background:var(--purple); }
+.section-pill.amber { background:var(--amber); color:var(--navy); }
+.section-pill.navy { background:var(--navy); }
+.section-pill.teal { background:var(--teal); color:var(--navy); }
+.section-time { font-size:11px; color:var(--text-muted); font-weight:500; }
+
+.check-table {
+  width:100%; border-collapse:separate; border-spacing:0;
+  border:1.5px solid var(--line); border-radius:10px; overflow:hidden;
+}
+.check-table th {
+  background:var(--cream); text-align:left;
+  padding:9px 14px; font-size:9px; letter-spacing:1.5px;
+  text-transform:uppercase; color:var(--text-muted);
+  border-bottom:1.5px solid var(--line);
+}
+.check-table td {
+  padding:9px 12px; font-size:12px; color:var(--text-sec);
+  border-bottom:1px solid var(--line); vertical-align:top;
+}
+.check-table tr:last-child td { border-bottom:none; }
+
+.btn-add {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; margin-top:6px; border-radius:8px;
+  border:1.5px dashed var(--line); background:transparent;
+  font-size:11px; font-weight:600; color:var(--text-muted);
+  cursor:pointer; font-family:inherit; transition:all .15s;
+}
+.btn-add:hover { border-color:var(--green); color:var(--green); background:rgba(0,168,107,.04); }
+
+.btn-del {
+  width:20px; height:20px; border-radius:50%; border:none;
+  background:transparent; color:var(--text-muted); cursor:pointer;
+  font-size:13px; line-height:1; display:flex; align-items:center;
+  justify-content:center; transition:all .12s;
+}
+.btn-del:hover { background:var(--rose); color:#fff; }
+
+.score-row { display:flex; gap:12px; margin-top:8px; flex-wrap:wrap; }
+.score-item {
+  display:flex; align-items:center; gap:6px;
+  padding:5px 12px; background:var(--cream);
+  border-radius:8px; border:1px solid var(--line);
+}
+.score-item .s-label { font-size:10px; color:var(--text-muted); }
+
+.action-row {
+  display:grid; grid-template-columns:26px 1fr 130px 100px 26px;
+  gap:8px; align-items:center;
+  padding:9px 0; border-bottom:1px solid var(--line); font-size:12px;
+}
+.action-row:last-child { border-bottom:none; }
+.checkbox {
+  width:18px; height:18px; border:2px solid var(--navy);
+  border-radius:4px; cursor:pointer; display:flex;
+  align-items:center; justify-content:center;
+  transition:all .15s; flex-shrink:0;
+}
+.checkbox.checked { background:var(--green); border-color:var(--green); }
+.checkbox.checked::after { content:'✓'; color:#fff; font-size:12px; font-weight:700; }
+.action-header { font-size:9px; letter-spacing:1.5px; text-transform:uppercase; color:var(--text-muted); font-weight:600; }
+.action-done .cell-input { text-decoration:line-through; color:var(--text-muted); }
+
+.insights-box {
+  background:var(--green-light); border:1.5px solid rgba(0,168,107,.2);
+  border-radius:10px; padding:14px 18px; margin-top:14px;
+}
+.insights-title { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--green-deep); margin-bottom:8px; font-weight:700; }
+.insights-grid { display:grid; grid-template-columns:1fr 80px 1fr; gap:6px; }
+.insights-grid .ig-h { font-size:9px; letter-spacing:1px; text-transform:uppercase; color:var(--text-muted); padding-bottom:4px; border-bottom:1px solid rgba(0,168,107,.15); }
+.insights-grid .ig-cell { font-size:12px; color:var(--text-sec); padding:4px 0; border-bottom:1px solid rgba(0,168,107,.08); }
+.insights-grid .ig-cell:last-child { border-bottom:none; }
+.ig-score { font-weight:700; text-align:center; }
+.ig-score.hi { color:var(--green); }
+.ig-score.md { color:var(--amber); }
+
+.footer {
+  margin-top:36px; padding-top:18px;
+  border-top:2px solid var(--navy);
+  display:flex; justify-content:space-between;
+  font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted);
+}
+
+@media print {
+  body { padding:20px; font-size:11px; }
+  .btn-action,.btn-add,.btn-del,.no-print { display:none !important; }
+  .field-input,.cell-input,.score-input { border-bottom:none !important; }
+  .notes-input { border-style:solid; border-color:var(--line); }
+  .checkbox { print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .section { page-break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <div class="logo-mark">d.</div>
+    <span class="logo-text">deel</span>
+  </div>
+  <div class="header-right">
+    <div class="tag">Partner QBR</div>
+    <button class="btn-action btn-reset" onclick="resetAll()">↺ Reset</button>
+    <button class="btn-action btn-print" onclick="window.print()">🖨 Print / PDF</button>
+  </div>
+</div>
+
+<h1>Partner Quarterly Business Review</h1>
+<div class="subtitle">Structured quarterly review between Partner Manager and Deel channel partners — pipeline, opportunities, enablement, and health check.</div>
+
+<!-- MEETING INFO -->
+<div class="info-grid">
+  <div class="info-box"><div class="label">QBR Date</div><input type="date" class="field-input" id="fi-date"></div>
+  <div class="info-box"><div class="label">Partner</div><input type="text" class="field-input" placeholder="Company — Contact name" id="fi-partner"></div>
+  <div class="info-box"><div class="label">Partner Manager</div><input type="text" class="field-input" placeholder="Name" id="fi-pm" value="Augustin Lesur"></div>
+  <div class="info-box"><div class="label">Partner Type</div>
+    <select class="field-select" id="fi-type"><option value="" disabled selected>Select…</option><option>Technology</option><option>Professional Services</option><option>System Integrator</option><option>Venture Capital</option><option>Private Equity</option><option>Broker</option><option>Accounting</option><option>Affiliate</option></select>
+  </div>
+  <div class="info-box"><div class="label">Partner Tier</div>
+    <select class="field-select" id="fi-tier"><option value="" disabled selected>Select…</option><option>Platinum</option><option>Gold</option><option>Silver</option><option>Registered</option></select>
+  </div>
+  <div class="info-box"><div class="label">Market</div>
+    <select class="field-select" id="fi-market"><option value="" disabled selected>Select…</option><option>France</option><option>UK</option><option>DACH</option><option>Benelux</option><option>Southern Europe</option><option>Nordics</option><option>EMEA-wide</option></select>
+  </div>
+</div>
+
+<!-- 1 — PIPELINE REVIEW -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-pill green">1 — Pipeline review</span>
+    <span class="section-time">0 — 15 min</span>
+  </div>
+  <table class="check-table">
+    <thead><tr>
+      <th style="width:22%;">Deal / Account</th><th style="width:12%;">Stage</th><th style="width:10%;">ARR</th><th style="width:12%;">Attribution</th><th style="width:14%;">Deel Product</th><th>Blockers / Next Steps</th><th style="width:24px;" class="no-print"></th>
+    </tr></thead>
+    <tbody id="pipe-body">
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Qualification</option><option>Demo</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select></td><td><input class="cell-input" placeholder="$…"></td><td><select class="cell-select"><option value="">—</option><option>Sourced</option><option>Influenced</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Local Payroll</option><option>Contractor</option><option>PEO</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Notes…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Qualification</option><option>Demo</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select></td><td><input class="cell-input" placeholder="$…"></td><td><select class="cell-select"><option value="">—</option><option>Sourced</option><option>Influenced</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Local Payroll</option><option>Contractor</option><option>PEO</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Notes…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Qualification</option><option>Demo</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select></td><td><input class="cell-input" placeholder="$…"></td><td><select class="cell-select"><option value="">—</option><option>Sourced</option><option>Influenced</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Local Payroll</option><option>Contractor</option><option>PEO</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Notes…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+    </tbody>
+  </table>
+  <button class="btn-add" onclick="addPipeRow()">+ Add deal</button>
+
+  <div class="score-row">
+    <div class="score-item"><span class="s-label">Active deals</span><input class="score-input" placeholder="—"></div>
+    <div class="score-item"><span class="s-label">Total pipeline value</span><span style="font-size:13px;font-weight:700;color:var(--navy)">$</span><input class="score-input" placeholder="—" style="width:50px"><span style="font-size:13px;font-weight:600;color:var(--text-muted)">k</span></div>
+    <div class="score-item"><span class="s-label">Deals won since last QBR</span><input class="score-input" placeholder="—"></div>
+    <div class="score-item"><span class="s-label">Deals lost since last QBR</span><input class="score-input" placeholder="—"></div>
+  </div>
+</div>
+
+<!-- 2 — UPCOMING OPPORTUNITIES + PARTNER AGENT INSIGHTS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-pill sky">2 — Upcoming opportunities</span>
+    <span class="section-time">15 — 25 min</span>
+  </div>
+  <table class="check-table">
+    <thead><tr>
+      <th style="width:22%;">Account / Prospect</th><th style="width:12%;">ICP Match</th><th style="width:16%;">Intro needed?</th><th style="width:14%;">Deel Product</th><th>Notes / Context</th><th style="width:24px;" class="no-print"></th>
+    </tr></thead>
+    <tbody id="opps-body">
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Yes</option><option>No</option></select></td><td><select class="cell-select"><option value="">—</option><option>PM → Partner</option><option>Partner → PM</option><option>AE → Partner</option><option>N/A</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Context…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Yes</option><option>No</option></select></td><td><select class="cell-select"><option value="">—</option><option>PM → Partner</option><option>Partner → PM</option><option>AE → Partner</option><option>N/A</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Context…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+      <tr><td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Yes</option><option>No</option></select></td><td><select class="cell-select"><option value="">—</option><option>PM → Partner</option><option>Partner → PM</option><option>AE → Partner</option><option>N/A</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Context…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td></tr>
+    </tbody>
+  </table>
+  <button class="btn-add" onclick="addOppRow()">+ Add opportunity</button>
+
+  <!-- Partner Agent Insights -->
+  <div class="insights-box">
+    <div class="insights-title">🤖 Partner Agent — AI-surfaced opportunities from Deel call transcripts</div>
+    <div class="insights-grid">
+      <div class="ig-h">Signal detected in Deel calls</div>
+      <div class="ig-h" style="text-align:center">Score</div>
+      <div class="ig-h">Recommended action</div>
+
+      <div class="ig-cell"><input class="cell-input" placeholder="E.g. Client mentioned entity setup in Germany…" style="color:var(--text-sec)"></div>
+      <div class="ig-cell ig-score"><input class="score-input" placeholder="—" style="font-size:13px;width:32px"></div>
+      <div class="ig-cell"><input class="cell-input" placeholder="Warm intro via AE / CSM flag…" style="color:var(--text-sec)"></div>
+
+      <div class="ig-cell"><input class="cell-input" placeholder="E.g. Prospect needs immigration advisory…" style="color:var(--text-sec)"></div>
+      <div class="ig-cell ig-score"><input class="score-input" placeholder="—" style="font-size:13px;width:32px"></div>
+      <div class="ig-cell"><input class="cell-input" placeholder="Action…" style="color:var(--text-sec)"></div>
+
+      <div class="ig-cell"><input class="cell-input" placeholder="E.g. Client scaling IT needs across 3 countries…" style="color:var(--text-sec)"></div>
+      <div class="ig-cell ig-score"><input class="score-input" placeholder="—" style="font-size:13px;width:32px"></div>
+      <div class="ig-cell"><input class="cell-input" placeholder="Action…" style="color:var(--text-sec)"></div>
+    </div>
+  </div>
+
+  <div style="margin-top:12px;">
+    <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Account mapping updates</div>
+    <textarea class="notes-input" placeholder="New accounts identified, changes to target list, Crossbeam/SFDC overlap updates…"></textarea>
+  </div>
+</div>
+
+<!-- 3 — ENABLEMENT & CO-MARKETING -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-pill teal">3 — Enablement & co-marketing</span>
+    <span class="section-time">25 — 35 min</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Enablement needs</div>
+      <textarea class="notes-input" placeholder="Product training needed (Deel HR, Deel IT, new features)? Updated battle cards? Demo shadowing?"></textarea>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Co-marketing pipeline</div>
+      <textarea class="notes-input" placeholder="Webinar planned? Case study candidate? Co-branded event? Partner Lunch & Learn slot?"></textarea>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Deel product updates to share</div>
+      <textarea class="notes-input" placeholder="New Deel IT features, Payroll engine updates, HR module launches, API changes…"></textarea>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Partner certification status</div>
+      <textarea class="notes-input" placeholder="Certification progress? Team members trained? Renewal needed?"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- 4 — FEEDBACK & MARKET INTELLIGENCE -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-pill purple">4 — Feedback & market intelligence</span>
+    <span class="section-time">35 — 45 min</span>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;">
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Blockers / challenges</div>
+      <textarea class="notes-input" placeholder="What's slowing deals? Pricing? Competition (Remote, Papaya, Oyster)? Objections? Internal friction with AEs?"></textarea>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Resources needed from Deel</div>
+      <textarea class="notes-input" placeholder="Enablement content, battle cards, demo support, pricing flexibility, executive sponsor…"></textarea>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Competitor intelligence</div>
+      <textarea class="notes-input" placeholder="Competitor moves, win/loss patterns, pricing intel, feature gaps mentioned by clients…"></textarea>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:6px;">Product feedback / feature requests</div>
+      <textarea class="notes-input" placeholder="Client requests, integration needs, UI/UX feedback, missing features…"></textarea>
+    </div>
+  </div>
+</div>
+
+<!-- ACTION ITEMS -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-pill amber">Action items</span>
+  </div>
+  <div style="border:1.5px solid var(--line);border-radius:10px;padding:4px 14px 4px;">
+    <div class="action-row" style="border-bottom:1.5px solid var(--line);">
+      <div></div><div class="action-header">Action</div><div class="action-header">Owner</div><div class="action-header">Deadline</div><div class="no-print"></div>
+    </div>
+    <div id="actions-body">
+      <div class="action-row"><div class="checkbox" onclick="toggleCheck(this)"></div><input class="cell-input" placeholder="Action item…"><select class="cell-select"><option value="">—</option><option>PM Deel</option><option>Partner</option><option>AE Deel</option><option>CSM Deel</option><option>Joint</option></select><input class="cell-input" type="date" style="width:100px"><button class="btn-del no-print" onclick="delAction(this)">×</button></div>
+      <div class="action-row"><div class="checkbox" onclick="toggleCheck(this)"></div><input class="cell-input" placeholder="Action item…"><select class="cell-select"><option value="">—</option><option>PM Deel</option><option>Partner</option><option>AE Deel</option><option>CSM Deel</option><option>Joint</option></select><input class="cell-input" type="date" style="width:100px"><button class="btn-del no-print" onclick="delAction(this)">×</button></div>
+      <div class="action-row"><div class="checkbox" onclick="toggleCheck(this)"></div><input class="cell-input" placeholder="Action item…"><select class="cell-select"><option value="">—</option><option>PM Deel</option><option>Partner</option><option>AE Deel</option><option>CSM Deel</option><option>Joint</option></select><input class="cell-input" type="date" style="width:100px"><button class="btn-del no-print" onclick="delAction(this)">×</button></div>
+      <div class="action-row"><div class="checkbox" onclick="toggleCheck(this)"></div><input class="cell-input" placeholder="Action item…"><select class="cell-select"><option value="">—</option><option>PM Deel</option><option>Partner</option><option>AE Deel</option><option>CSM Deel</option><option>Joint</option></select><input class="cell-input" type="date" style="width:100px"><button class="btn-del no-print" onclick="delAction(this)">×</button></div>
+    </div>
+  </div>
+  <button class="btn-add" onclick="addAction()">+ Add action</button>
+</div>
+
+<!-- PARTNER HEALTH -->
+<div class="section">
+  <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-bottom:10px;">Partner health score</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;">
+    <div class="info-box" style="flex:1;min-width:130px;"><div class="label">Engagement</div>
+      <select class="field-select"><option value="" disabled selected>Select…</option><option>🟢 High</option><option>🟡 Medium</option><option>🔴 Low</option></select></div>
+    <div class="info-box" style="flex:1;min-width:130px;"><div class="label">Pipeline trend</div>
+      <select class="field-select"><option value="" disabled selected>Select…</option><option>↗ Growing</option><option>→ Stable</option><option>↘ Declining</option></select></div>
+    <div class="info-box" style="flex:1;min-width:130px;"><div class="label">Enablement</div>
+      <select class="field-select"><option value="" disabled selected>Select…</option><option>🟢 Certified</option><option>🟡 In progress</option><option>🔴 Not started</option></select></div>
+    <div class="info-box" style="flex:1;min-width:130px;"><div class="label">Recommended action</div>
+      <select class="field-select"><option value="" disabled selected>Select…</option><option>Scale</option><option>Maintain</option><option>Intensify</option><option>Re-evaluate</option></select></div>
+  </div>
+</div>
+
+<!-- NEXT QBR -->
+<div class="section">
+  <div style="display:flex;gap:10px;">
+    <div class="info-box" style="flex:1;"><div class="label">Next QBR</div><input type="date" class="field-input"></div>
+    <div class="info-box" style="flex:2;"><div class="label">Topics to prepare for next QBR</div><input type="text" class="field-input" placeholder="Key topics for next session…"></div>
+  </div>
+</div>
+
+<div class="footer"><span>Deel · Partner Program · France</span><span>Confidential</span></div>
+
+<script>
+function toggleCheck(el){el.classList.toggle('checked');el.closest('.action-row').classList.toggle('action-done');}
+function delRow(btn){btn.closest('tr').remove();}
+function delAction(btn){btn.closest('.action-row').remove();}
+
+const pipeOpts='<td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Qualification</option><option>Demo</option><option>Proposal</option><option>Negotiation</option><option>Closed Won</option><option>Closed Lost</option></select></td><td><input class="cell-input" placeholder="$…"></td><td><select class="cell-select"><option value="">—</option><option>Sourced</option><option>Influenced</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Local Payroll</option><option>Contractor</option><option>PEO</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Notes…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td>';
+
+function addPipeRow(){
+  const r=document.createElement('tr');r.innerHTML=pipeOpts;
+  document.getElementById('pipe-body').appendChild(r);r.querySelector('input').focus();
+}
+
+const oppOpts='<td><input class="cell-input" placeholder="Account name…"></td><td><select class="cell-select"><option value="">—</option><option>Yes</option><option>No</option></select></td><td><select class="cell-select"><option value="">—</option><option>PM → Partner</option><option>Partner → PM</option><option>AE → Partner</option><option>N/A</option></select></td><td><select class="cell-select"><option value="">—</option><option>EOR</option><option>Global Payroll</option><option>Deel HR</option><option>Deel IT</option><option>Immigration</option><option>Entity Setup</option><option>Full Stack</option></select></td><td><input class="cell-input" placeholder="Context…"></td><td class="no-print"><button class="btn-del" onclick="delRow(this)">×</button></td>';
+
+function addOppRow(){
+  const r=document.createElement('tr');r.innerHTML=oppOpts;
+  document.getElementById('opps-body').appendChild(r);r.querySelector('input').focus();
+}
+function addAction(){
+  const d=document.createElement('div');d.className='action-row';
+  d.innerHTML='<div class="checkbox" onclick="toggleCheck(this)"></div><input class="cell-input" placeholder="Action item…"><select class="cell-select"><option value="">—</option><option>PM Deel</option><option>Partner</option><option>AE Deel</option><option>CSM Deel</option><option>Joint</option></select><input class="cell-input" type="date" style="width:100px"><button class="btn-del no-print" onclick="delAction(this)">×</button>';
+  document.getElementById('actions-body').appendChild(d);d.querySelector('input').focus();
+}
+function resetAll(){
+  if(!confirm('Reset all fields? This cannot be undone.'))return;
+  document.querySelectorAll('.field-input,.cell-input,.score-input').forEach(e=>{if(e.id!=='fi-pm')e.value='';});
+  document.querySelectorAll('.field-select,.cell-select').forEach(e=>e.selectedIndex=0);
+  document.querySelectorAll('.notes-input').forEach(e=>e.value='');
+  document.querySelectorAll('.checkbox').forEach(e=>{e.classList.remove('checked');e.closest('.action-row')?.classList.remove('action-done');});
+}
+document.getElementById('fi-date').valueAsDate=new Date();
+</script>
+</body>
+</html>
